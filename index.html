@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Rivera — Engineering Leader & Domain Architect | Cloud · Data · AI/ML Platforms</title>
+  <meta name="description" content="Gabriel Rivera — Engineering Leader & Domain Architect | Cloud · Data · AI/ML Platforms. Agentic AI, GenAI and MLOps in production on AWS. 2× AWS Summit Madrid speaker. Madrid, Spain." />
+  <meta property="og:title" content="Gabriel Rivera — Engineering Leader & Domain Architect" />
+  <meta property="og:description" content="Agentic AI, GenAI and MLOps in production on AWS. 2× AWS Summit Madrid speaker (2024 & 2026). Platforms serving 5M+ customers across 18 countries." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://griveraj.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ctext x='32' y='43' font-family='DM Mono, monospace' font-size='26' fill='%2358a6ff' text-anchor='middle'%3Egr%3C/text%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Gabriel Rivera",
+    "jobTitle": "AI/ML Platform Technical Lead",
+    "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
+    "url": "https://griveraj.github.io/",
+    "sameAs": [
+      "https://www.linkedin.com/in/gabrielriveraj/",
+      "https://github.com/griveraj"
+    ],
+    "knowsAbout": ["Agentic AI", "Generative AI", "MLOps", "AgentOps", "Cloud Architecture", "AWS", "Data Platforms"]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b24;
+      --surface2: #1c2333;
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.12);
+      --text: #e6edf3;
+      --muted: #7d8590;
+      --muted2: #9ba8b5;
+      --accent: #58a6ff;
+      --accent2: #3fb950;
+      --amber: #d29922;
+      --max: 900px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.013) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.013) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
+    .nav-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent2);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero { padding: 6rem 0 4.5rem; }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent2);
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      max-width: 640px;
+      color: var(--muted2);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-desc strong { color: var(--text); font-weight: 500; }
+
+    .hero-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 400;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface);
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .link-btn:hover { border-color: var(--border2); color: var(--text); }
+
+    .link-btn.primary {
+      background: var(--accent);
+      color: #07111f;
+      font-weight: 500;
+      border-color: transparent;
+    }
+
+    .link-btn.primary:hover { background: #79b8ff; color: #07111f; }
+
+    /* ── SECTIONS ── */
+    section { padding: 4rem 0; border-top: 1px solid var(--border); }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    /* ── STATS ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 0;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      padding: 1.4rem 1.2rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      line-height: 1.4;
+    }
+
+    /* ── EXPERTISE GRID ── */
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .exp-item {
+      background: var(--surface);
+      padding: 1.5rem;
+      transition: background 0.2s;
+    }
+
+    .exp-item:hover { background: rgba(255,255,255,0.03); }
+
+    .exp-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.7rem;
+    }
+
+    .exp-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem; }
+
+    .exp-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── TIMELINE ── */
+    .timeline { display: flex; flex-direction: column; }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 1.5rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tl-item:last-child { border-bottom: none; }
+
+    .tl-left { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .tl-duration {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .tl-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .tl-role { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.2rem; }
+
+    .tl-company { font-size: 0.82rem; color: var(--accent2); margin-bottom: 0.6rem; }
+
+    .tl-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.7; margin-bottom: 0.6rem; }
+
+    .tl-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .hl-tag {
+      font-size: 0.72rem;
+      font-family: 'DM Mono', monospace;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      background: rgba(88,166,255,0.08);
+      color: var(--accent);
+      border: 1px solid rgba(88,166,255,0.18);
+    }
+
+    /* ── CERTS ── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cert-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: rgba(210,153,34,0.1);
+      border: 1px solid rgba(210,153,34,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--amber);
+    }
+
+    .cert-name { font-size: 0.85rem; font-weight: 500; line-height: 1.3; margin-bottom: 0.25rem; }
+
+    .cert-body { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── HUMAN SIDE ── */
+    .human-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .human-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.2rem 1.3rem;
+    }
+
+    .human-card-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .human-card p { font-size: 0.85rem; color: var(--muted2); line-height: 1.65; }
+
+    .human-card strong { color: var(--text); font-weight: 500; }
+
+    /* ── SKILLS ── */
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .skill-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface);
+      letter-spacing: 0.03em;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 4.5rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .cta-section h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 400;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.01em;
+    }
+
+    .cta-section p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 3rem;
+    }
+
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .tl-item { grid-template-columns: 1fr; gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="nav-name" href="/">gabriel.rivera</a>
+        <ul class="nav-links">
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#certs">Certs</a></li>
+          <li><a href="#linkedin">LinkedIn ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <!-- HERO -->
+      <div class="hero">
+        <p class="hero-tag">Madrid, Spain · Cloud · Data · AI/ML Platforms</p>
+        <h1>Gabriel Rivera<br /><em>Engineering Leader</em><br />&amp; Domain Architect</h1>
+        <p class="hero-desc" style="margin-bottom: 1rem;">
+          Hi, I'm Gabriel. Most companies are still demoing AI; I work on the other side — making it real.
+          I co-authored the architecture of Verisure's AI platform — foundations, governance, identity and
+          evaluation — and help define its technical direction: <strong>13+ agents in production and delivery</strong>
+          on those patterns, for a business serving 5M+ customers across 18 countries.
+        </p>
+        <p class="hero-desc">
+          I got here the long way: my first program at 11, teaching a university classroom at 23,
+          a telco billing system that still runs my code 12+ years later — and one hard lesson about
+          what heroism costs. <strong>That's why I build platforms: so teams ship on solid ground and
+          nobody has to be the hero.</strong> What I learn, I share — twice now from the AWS Summit Madrid stage.
+        </p>
+        <div class="hero-links">
+          <a class="link-btn primary" href="https://www.linkedin.com/in/gabrielriveraj/" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            View full profile on LinkedIn
+          </a>
+          <a class="link-btn" href="https://github.com/griveraj" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <section style="padding-top: 0; border-top: none; padding-bottom: 4rem;">
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-num">2×</div>
+            <div class="stat-label">AWS Summit Madrid speaker (2024 & 2026)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">5M+</div>
+            <div class="stat-label">Customers served by the platforms I architect</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">18</div>
+            <div class="stat-label">Countries across Europe & LATAM</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">20+</div>
+            <div class="stat-label">Years in enterprise tech</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERTISE -->
+      <section id="expertise">
+        <p class="section-label">Core expertise</p>
+        <div class="expertise-grid">
+          <div class="exp-item">
+            <p class="exp-num">01</p>
+            <p class="exp-title">AI & Data Platforms</p>
+            <p class="exp-desc">Agentic AI, GenAI, RAG, MLOps, AgentOps, DataOps — reference architectures, identity, evaluation and observability for AI in production, not just PoC</p>
+          </div>
+          <div class="exp-item">
+            <p class="exp-num">02</p>
+            <p class="exp-title">Cloud Architecture</p>
+            <p class="exp-desc">AWS (primary), Azure, multi-cloud and hybrid environments, landing zones, FinOps, governance</p>
+          </div>
+          <div class="exp-item">
+            <p class="exp-num">03</p>
+            <p class="exp-title">Platform Engineering</p>
+            <p class="exp-desc">CI/CD, IaC, observability, security by design, cost optimisation, operational maturity</p>
+          </div>
+          <div class="exp-item">
+            <p class="exp-num">04</p>
+            <p class="exp-title">Engineering Leadership</p>
+            <p class="exp-desc">Architecture boards, cross-country coordination, hiring support, mentoring, stakeholder management</p>
+          </div>
+          <div class="exp-item">
+            <p class="exp-num">05</p>
+            <p class="exp-title">BI & Advanced Analytics</p>
+            <p class="exp-desc">Customer analytics, churn prediction, campaign optimisation, data-driven operations at scale</p>
+          </div>
+          <div class="exp-item">
+            <p class="exp-num">06</p>
+            <p class="exp-title">Project & Process Management</p>
+            <p class="exp-desc">PMP-certified. Scrum, ITIL, DataOps. Structured delivery in complex, multi-country environments</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience">
+        <p class="section-label">Experience</p>
+        <div class="timeline">
+
+          <div class="tl-item">
+            <div class="tl-left">
+              <span class="tl-duration">4+ years</span>
+              <span class="tl-period">2022 – present</span>
+            </div>
+            <div>
+              <p class="tl-role">AI/ML Platform Technical Lead</p>
+              <p class="tl-company">Verisure · Europe & LATAM · Expanded scope to Domain Architect</p>
+              <p class="tl-desc">
+                I help define the technical direction of the enterprise AI platform at the world's leading
+                home alarm company: co-authored the corporate AI platform reference architecture (Amazon
+                Bedrock, AgentCore, MCP) and established AgentOps as an engineering discipline, supporting
+                a portfolio of 13+ AI agents in production and delivery across countries.
+                Led the company's first GenAI initiatives from ideation to production, re-engineered the MLOps
+                delivery framework onto GitHub Actions (zero static credentials), and defined AI evaluation and
+                observability standards. Cross-domain technical reference for Architecture Boards and
+                international strategic initiatives.
+              </p>
+              <div class="tl-highlights">
+                <span class="hl-tag">AWS Summit speaker 2024 & 2026</span>
+                <span class="hl-tag">Agentic AI in production</span>
+                <span class="hl-tag">AgentOps</span>
+                <span class="hl-tag">Rated above expectations</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-left">
+              <span class="tl-duration">1.5 years</span>
+              <span class="tl-period">2020 – 2022</span>
+            </div>
+            <div>
+              <p class="tl-role">IT Project Manager / Cloud Architect</p>
+              <p class="tl-company">Freelance · Berlin, Germany</p>
+              <p class="tl-desc">
+                Cloud and data architecture for European e-commerce and retail clients on AWS and Azure.
+                Designed MLOps solutions enabling automated ML pipelines and AI-driven decision-making;
+                led legacy-to-cloud migrations reducing operational costs by up to 30%.
+              </p>
+              <div class="tl-highlights">
+                <span class="hl-tag">AWS · Azure</span>
+                <span class="hl-tag">MLOps</span>
+                <span class="hl-tag">Cloud migrations</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-left">
+              <span class="tl-duration">~9 years</span>
+              <span class="tl-period">2011 – 2020</span>
+            </div>
+            <div>
+              <p class="tl-role">Business Intelligence Manager · Billing System Administrator</p>
+              <p class="tl-company">Trilogy International (VIVA) · LATAM</p>
+              <p class="tl-desc">
+                Nine years at a 3M-customer wireless carrier. Core contributor to the in-house billing system
+                built in record time — <strong style="color:var(--text);font-weight:500;">+$4M in monthly collections, −25% operating costs</strong>,
+                with a bank integration still in production 12+ years later. Rehired with a promotion to lead BI:
+                managed and mentored a 23-engineer team, co-founded the company's data-governance Center of
+                Excellence, implemented Scrum, DataOps and ITIL, and delivered AI-driven churn prediction,
+                campaign optimisation and customer analytics.
+              </p>
+              <div class="tl-highlights">
+                <span class="hl-tag">+$4M monthly collections</span>
+                <span class="hl-tag">23-engineer team</span>
+                <span class="hl-tag">Scrum · ITIL · DataOps</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-left">
+              <span class="tl-duration">~5 years</span>
+              <span class="tl-period">2006 – 2011</span>
+            </div>
+            <div>
+              <p class="tl-role">Earlier career</p>
+              <p class="tl-company">Software engineering, IT project management · LATAM</p>
+              <p class="tl-desc">
+                From refactoring my own university's academic system to a healthcare notifications network
+                for the USA, and directing IT projects for a hospitality group — including the technology
+                infrastructure for TGI Fridays in Latin America. University professor of Software Engineering,
+                Databases and IT Security at 23.
+              </p>
+              <div class="tl-highlights">
+                <span class="hl-tag">Software engineering</span>
+                <span class="hl-tag">IT project direction</span>
+                <span class="hl-tag">University professor</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CERTIFICATIONS -->
+      <section id="certs">
+        <p class="section-label">Certifications & credentials</p>
+        <div class="certs-grid">
+
+          <div class="cert-card">
+            <div class="cert-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <p class="cert-name">Project Management Professional (PMP®)</p>
+              <p class="cert-body">PMI</p>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <p class="cert-name">Professional Scrum — PSM I & PSPO I</p>
+              <p class="cert-body">Scrum.org</p>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <p class="cert-name">ITIL® v4 Foundation · DataOps Fundamentals</p>
+              <p class="cert-body">AXELOS · DataKitchen</p>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <p class="cert-name">AWS Cloud — 8 badges</p>
+              <p class="cert-body">Solutions Architect · GenAI Architect · GenAI Practitioner · Machine Learning · Security · Data Analytics · Networking · Serverless</p>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17h7m-3.5-3.5v7"/></svg>
+            </div>
+            <div>
+              <p class="cert-name">Kubernetes Administration · Agile Metrics</p>
+              <p class="cert-body">Linux Foundation · PMI</p>
+            </div>
+          </div>
+
+          <div class="cert-card">
+            <div class="cert-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div>
+              <p class="cert-name">MSc Information Security · BSc Systems Engineering</p>
+              <p class="cert-body">Summa Cum Laude · Graduated with honors</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BEYOND TECHNICAL -->
+      <section id="beyond">
+        <p class="section-label">Beyond the technical</p>
+        <div class="human-grid">
+
+          <div class="human-card">
+            <p class="human-card-label">Multilingual</p>
+            <p><strong>Spanish</strong> (native) · <strong>English</strong> (C1, CEFR-assessed) · <strong>German</strong> (B1+). Comfortable leading in international environments and navigating cross-cultural teams across Europe and LATAM.</p>
+          </div>
+
+          <div class="human-card">
+            <p class="human-card-label">Mentor & educator</p>
+            <p>Mentor at <strong>Technovation Girls Madrid</strong>, supporting a team whose AI app reached the international semifinal. Former <strong>university professor</strong> in Databases, Software Engineering, and IT Security — including master's-level Ethical Hacking & Penetration Testing (2018), the same year as a Summa Cum Laude MSc.</p>
+          </div>
+
+          <div class="human-card">
+            <p class="human-card-label">Community</p>
+            <p>Volunteer at the <strong>PMI Germany Chapter</strong>. Two-time speaker at <strong>AWS Summit Madrid</strong> — LLMOps (2024) and agentic AI in production (2026). Member of the <strong>Society of Engineers of Bolivia</strong> since 2006 and PMI since 2018. Continuous learner who gives back — from academia to the practitioner community.</p>
+          </div>
+
+          <div class="human-card">
+            <p class="human-card-label">Recognized track record</p>
+            <p>Consistent <strong>"Above Expectations"</strong> performance reviews since joining Verisure; <strong>MLOps Ambassador</strong> for Spain and Sweden. Earlier in career, "Innovation and Continuous Improvement" award; promoted from engineer to Technical Lead in 17 months.</p>
+          </div>
+
+          <div class="human-card">
+            <p class="human-card-label">The full picture</p>
+            <p>Deep technical expertise paired with <strong>strong communication, structured thinking, and a track record of leading change</strong> in complex, multinational organizations. The kind of architect who also ships.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STACK -->
+      <section id="stack">
+        <p class="section-label">Technical stack</p>
+        <div class="skills-wrap">
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Azure</span>
+          <span class="skill-tag">Snowflake</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">C#</span>
+          <span class="skill-tag">Terraform</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Amazon Bedrock</span>
+          <span class="skill-tag">AgentCore</span>
+          <span class="skill-tag">MCP</span>
+          <span class="skill-tag">LangGraph</span>
+          <span class="skill-tag">Langfuse</span>
+          <span class="skill-tag">MLOps</span>
+          <span class="skill-tag">AgentOps</span>
+          <span class="skill-tag">GenAI</span>
+          <span class="skill-tag">RAG</span>
+          <span class="skill-tag">AI Agents</span>
+          <span class="skill-tag">dbt</span>
+          <span class="skill-tag">AWS CDK</span>
+          <span class="skill-tag">GitHub Actions</span>
+          <span class="skill-tag">CI/CD</span>
+          <span class="skill-tag">Snyk</span>
+          <span class="skill-tag">SonarQube</span>
+          <span class="skill-tag">FinOps</span>
+          <span class="skill-tag">IaC</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section" id="linkedin">
+      <div class="wrap">
+        <h2>Want to know more?</h2>
+        <p>Full work history, recommendations, and detailed project experience on LinkedIn.</p>
+        <a class="link-btn primary" href="https://www.linkedin.com/in/gabrielriveraj/" target="_blank" rel="noopener" style="font-size:0.95rem; padding: 0.75rem 1.6rem; margin: 0 auto;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          View LinkedIn profile
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;">
+      <p>Gabriel Rivera</p>
+      <p>Madrid, Spain</p>
+    </div>
+  </footer>
+
+</body>
+</html>
